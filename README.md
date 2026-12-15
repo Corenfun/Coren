@@ -9,7 +9,6 @@
 [![React 18](https://img.shields.io/badge/React-18-e7bd64?style=flat-square&labelColor=151210)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-e7bd64?style=flat-square&labelColor=151210)](https://www.typescriptlang.org)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.24-e7bd64?style=flat-square&labelColor=151210)](contracts/src/CorenMarket.sol)
-[![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-d97757?style=flat-square&labelColor=151210)](https://claude.com/claude-code)
 
 [X / Twitter](https://x.com/Coren_fun) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Design notes](docs/DESIGN_NOTES.md)
 
@@ -132,7 +131,3 @@ Both `vercel.json` and `netlify.toml` include SPA fallback rewrites (`/* -> /ind
 ## Security
 
 See [`docs/SECURITY.md`](docs/SECURITY.md) for the threat model and what has not been audited. Keep deployer keys out of the repository and out of `VITE_*` variables; Foundry's encrypted keystore (`cast wallet import`) is a safer place for them.
-
-## Built with Claude Code
-
-This project was developed with [Claude Code](https://claude.com/claude-code), Anthropic's agentic coding tool.
