@@ -103,6 +103,8 @@ export class Engine {
   private reducedMotion = false;
   private paused = false;
   private disposed = false;
+  private programsReady = false;
+  private readonly onUnavailable: (() => void) | undefined;
 
   private dpr = 1;
   private isPortrait = false;
@@ -132,6 +134,7 @@ export class Engine {
     this.canvas = canvas;
     this.mode = options.mode ?? 'story';
     this.onFrame = options.onFrame;
+    this.onUnavailable = options.onUnavailable;
 
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -142,6 +145,8 @@ export class Engine {
       antialias: false,
       premultipliedAlpha: false,
       powerPreference: 'high-performance',
+      // Software rendering blocks the main thread, so use the static layout instead.
+      failIfMajorPerformanceCaveat: true,
     });
 
     if (!gl) {
@@ -151,6 +156,8 @@ export class Engine {
     }
 
     this.gl = gl;
+    canvas.style.opacity = '0';
+    canvas.style.transition = 'opacity 600ms ease-out';
     this.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     this.targets = new Targets(gl);
 
@@ -361,10 +368,40 @@ export class Engine {
     });
 
     this.onFrame?.(sample, scrollState, this.reducedMotion);
+    if (!this.programsReady && !this.finishPrograms()) {
+      // Page text keeps animating while the driver compiles in the background.
+      this.rafId = null;
+      this.start();
+      return;
+    }
     this.renderFrame(scrollState.time, sample);
 
     this.rafId = requestAnimationFrame(this.tick);
   };
+
+  private finishPrograms(): boolean {
+    const programs = [
+      this.strandProgram,
+      this.bokehProgram,
+      this.beadsProgram,
+      this.downsampleProgram,
+      this.blurProgram,
+      this.compositeProgram,
+    ].filter((program) => program !== null);
+    if (!programs.every((program) => program.isReady())) return false;
+
+    try {
+      for (const program of programs) program.verify();
+    } catch (error) {
+      console.error('[Coren] Falling back to the static layout.', error);
+      this.dispose();
+      this.onUnavailable?.();
+      return false;
+    }
+    this.programsReady = true;
+    this.canvas.style.opacity = '1';
+    return true;
+  }
 
   private updateFrameStats(rawDtMs: number): void {
     if (rawDtMs <= 0 || rawDtMs > 500) return;

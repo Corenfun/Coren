@@ -40,6 +40,18 @@ import {
 } from '@/wallet/validators';
 
 describe('Wallet fee math, address validators, guards, and error mapping', () => {
+  it('blocks checkout unless it is explicitly enabled', () => {
+    const contract = { VITE_MARKETPLACE_CONTRACT_1: FEE_RECIPIENTS.evm };
+    const off = parseEnv(contract);
+    const on = parseEnv({ ...contract, VITE_CHECKOUT_ENABLED: 'true' });
+    expect(() => {
+      assertChainCheckoutEnabled('ethereum', off);
+    }).toThrow(/demo/i);
+    expect(() => {
+      assertChainCheckoutEnabled('ethereum', on);
+    }).not.toThrow();
+  });
+
   it('computes BigInt floor fee math for zero, tiny, and max values', () => {
     expect(computeFeeBigInt(0n, FEE_BPS.buy)).toBe(0n);
     expect(computeFeeBigInt(1n, 100)).toBe(0n);
@@ -219,10 +231,10 @@ describe('Wallet fee math, address validators, guards, and error mapping', () =>
 
     const verifiedProd = evaluateOriginSafety({
       protocol: 'https:',
-      hostname: 'coren.market',
-      origin: 'https://coren.market',
+      hostname: 'coren.fun',
+      origin: 'https://coren.fun',
       isDev: false,
-      publicOrigin: 'https://coren.market',
+      publicOrigin: 'https://coren.fun',
     });
     expect(verifiedProd.mode).toBe('verified');
     expect(verifiedProd.showShield).toBe(true);
@@ -233,7 +245,7 @@ describe('Wallet fee math, address validators, guards, and error mapping', () =>
       hostname: 'evil.example',
       origin: 'http://evil.example',
       isDev: false,
-      publicOrigin: 'https://coren.market',
+      publicOrigin: 'https://coren.fun',
     });
     expect(badProd.mode).toBe('unrecognized');
     expect(badProd.chipLabel).toBe('Unrecognised domain');
@@ -532,11 +544,11 @@ describe('Robinhood Chain (4663) L2 gating, per-chain contract resolution, and f
       expect(listingIds.has(String(idNum))).toBe(true);
     }
 
-    const doggerBank = rhAssets.items.find((a) => a.name === 'Dogger Bank Tranche');
-    expect(doggerBank?.listingId).toBe('1');
-    expect(doggerBank?.priceNative).toBe(0.0001);
-    expect(doggerBank?.onchainPriceNative).toBe(0.0001);
-    expect(doggerBank?.rentable).toBe(false);
+    const firstListing = rhAssets.items.find((a) => a.name === 'North Reach Tranche');
+    expect(firstListing?.listingId).toBe('1');
+    expect(firstListing?.priceNative).toBe(0.0001);
+    expect(firstListing?.onchainPriceNative).toBe(0.0001);
+    expect(firstListing?.rentable).toBe(false);
 
     const buyFee = api.estimateFees('buy', 0.0001, 'robinhood', 'ETH');
     expect(buyFee.platformFeeNative).toBe(0.000001);

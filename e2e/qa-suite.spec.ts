@@ -10,6 +10,26 @@ const VIEWPORTS = [
 ] as const;
 
 test.describe('Coren Production QA Suite', () => {
+  // Headless Chromium has no GPU, so allow software WebGL to test the animated layout.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const glProto = WebGL2RenderingContext.prototype as unknown as {
+        getExtension: (name: string) => unknown;
+      };
+      const getExtension = glProto.getExtension;
+      glProto.getExtension = function (name) {
+        return name === 'WEBGL_debug_renderer_info' ? null : getExtension.call(this, name);
+      };
+      const proto = HTMLCanvasElement.prototype as unknown as {
+        getContext: (type: string, options?: object) => unknown;
+      };
+      const original = proto.getContext;
+      proto.getContext = function (type, options) {
+        return original.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+      };
+    });
+  });
+
   test('zero console errors/warnings and zero third-party network requests across routes', async ({
     page,
   }) => {
@@ -108,7 +128,9 @@ test.describe('Coren Production QA Suite', () => {
     await expect(page.locator('#dashboard-slot')).toHaveCSS('pointer-events', 'auto', {
       timeout: 12_000,
     });
-    await expect(page.getByText('Transactions are final and settle on mainnet.')).toBeVisible();
+    await expect(
+      page.getByText('Nothing here is an offer to sell real energy assets.'),
+    ).toBeVisible();
 
     // Reverse scroll back to 0 and verify exact restoration of Hero + hidden Dashboard
     await page.evaluate(() => {
@@ -155,7 +177,9 @@ test.describe('Coren Production QA Suite', () => {
     ).toBeVisible();
     await expect(page.getByText('One Workspace.')).toBeVisible();
     await expect(page.getByText('19,270 MWh', { exact: true })).toBeVisible({ timeout: 3000 });
-    await expect(page.getByText('Transactions are final and settle on mainnet.')).toBeVisible();
+    await expect(
+      page.getByText('Nothing here is an offer to sell real energy assets.'),
+    ).toBeVisible();
   });
 
   test('handles mocked EVM wallet connect, account switch, rejection, wrong network, disconnect & reload reconnect', async ({

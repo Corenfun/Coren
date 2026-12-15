@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CursorGlow } from '@/components/CursorGlow';
+import { DemoNotice } from '@/components/DemoNotice';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ToastStack } from '@/components/Toast';
 import { GlStageProvider } from '@/gl/GlStageContext';
@@ -28,6 +29,10 @@ const TermsPage = lazy(async () => {
 const PrivacyPage = lazy(async () => {
   const mod = await import('@/pages/Legal');
   return { default: mod.Privacy };
+});
+const AboutPage = lazy(async () => {
+  const mod = await import('@/pages/Legal');
+  return { default: mod.About };
 });
 const DisclosuresPage = lazy(async () => {
   const mod = await import('@/pages/Legal');
@@ -77,6 +82,7 @@ export function AppRoutes() {
           <Route path="/rent" element={<RentPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/styleguide" element={<StyleguidePage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/disclosures" element={<DisclosuresPage />} />
@@ -96,6 +102,7 @@ export function AppRoutes() {
           <LazyCheckoutModal />
         </Suspense>
       ) : null}
+      <DemoNotice />
       <ToastStack items={toasts} onDismiss={dismissToast} />
     </GlStageProvider>
   );

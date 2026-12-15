@@ -11,6 +11,7 @@ export default tseslint.config(
       'node_modules',
       'eslint.config.js',
       'postcss.config.js',
+      'scripts',
       'contracts/out',
       'contracts/cache',
       'contracts/lib',

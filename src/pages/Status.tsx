@@ -3,7 +3,7 @@ import { Chip } from '@/components/Chip';
 import { Eyebrow } from '@/components/Eyebrow';
 import { LineReveal } from '@/components/LineReveal';
 import { CHAINS } from '@/config/chains';
-import { env } from '@/config/env';
+import { DEMO_REASON, env } from '@/config/env';
 import { FEE_RECIPIENT_STATUS } from '@/config/fees';
 import { SITE } from '@/config/site';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -51,6 +51,10 @@ export function Status() {
     },
   ] as const;
 
+  const rows = env.checkoutEnabled
+    ? checks
+    : checks.map((check) => ({ ...check, ok: false, detail: DEMO_REASON }));
+
   return (
     <AppShell>
       <div className="mx-auto max-w-4xl space-y-8">
@@ -66,7 +70,7 @@ export function Status() {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {checks.map((item) => (
+          {rows.map((item) => (
             <section
               key={item.name}
               className="surface-card card-lift flex flex-col justify-between gap-4 rounded-lg p-5"

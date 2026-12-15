@@ -15,7 +15,8 @@ export function initFilmGrain(): void {
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
-    const ctx = canvas.getContext('2d');
+    // A CPU-backed canvas: reading a GPU one back stalls start-up.
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
     const imageData = ctx.createImageData(size, size);

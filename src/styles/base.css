@@ -73,3 +73,30 @@
   mix-blend-mode: soft-light;
   opacity: 0.03;
 }
+
+/* Static page content shown until React mounts. */
+.coren-static {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 7rem 22px 3rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+.coren-static h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.1;
+}
+.coren-static h2 {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+.coren-static p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.coren-static ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}

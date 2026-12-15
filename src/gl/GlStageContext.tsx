@@ -23,11 +23,29 @@ const GlStageContext = createContext<GlStageContextValue>({
   attachStory: () => () => undefined,
 });
 
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+/** Checked before first paint so devices without a GPU never flash the animated layout. */
+function hasHardwareWebGl2(): boolean {
+  try {
+    const gl = document
+      .createElement('canvas')
+      .getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !SOFTWARE_RENDERER.test(renderer);
+  } catch {
+    return false;
+  }
+}
+
 export function GlStageProvider({ children }: { children: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<Engine | null>(null);
   const [engine, setEngine] = useState<Engine | null>(null);
-  const [glSupported, setGlSupported] = useState(true);
+  const [glSupported, setGlSupported] = useState(hasHardwareWebGl2);
 
   useEffect(() => {
     const canvas = canvasRef.current;

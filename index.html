@@ -9,7 +9,7 @@
       name="description"
       content="Coren — Clean-energy asset marketplace and workspace. Buy, sell, and rent energy credits, storage capacity, and yield-funded compute budgets on mainnet."
     />
-    <link rel="canonical" href="https://coren.market/" />
+    <link rel="canonical" href="https://coren.fun/" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Open Graph -->
@@ -17,14 +17,14 @@
     <meta property="og:title" content="Coren — Clean Energy Asset Marketplace" />
     <meta property="og:description" content="Buy, sell and rent clean energy assets" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://coren.market/" />
-    <meta property="og:image" content="https://coren.market/brand/og.png" />
+    <meta property="og:url" content="https://coren.fun/" />
+    <meta property="og:image" content="https://coren.fun/brand/og.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Coren — Clean Energy Asset Marketplace" />
     <meta name="twitter:description" content="Buy, sell and rent clean energy assets" />
-    <meta name="twitter:image" content="https://coren.market/brand/og.png" />
+    <meta name="twitter:image" content="https://coren.fun/brand/og.png" />
 
     <!-- Icons -->
     <link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
@@ -53,11 +53,43 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Coren",
-        "description": "Clean-energy asset marketplace and workspace for energy credits, storage capacity, and compute budgets settled on mainnet.",
-        "url": "https://coren.market/",
-        "logo": "https://coren.market/brand/coren-mark-512.png"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://coren.fun/#org",
+            "name": "Coren",
+            "description": "Demo marketplace interface for clean-energy credits, storage capacity and compute budgets. Listings are sample data.",
+            "url": "https://coren.fun/",
+            "logo": "https://coren.fun/brand/coren-mark-512.png",
+            "sameAs": ["https://github.com/Corenfun/Coren", "https://x.com/Coren_fun"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "url": "https://github.com/Corenfun/Coren/issues"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://coren.fun/#site",
+            "name": "Coren",
+            "url": "https://coren.fun/",
+            "publisher": {
+              "@id": "https://coren.fun/#org"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Coren",
+            "url": "https://coren.fun/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "description": "Demo of a clean-energy marketplace with sample listings. Purchases are turned off.",
+            "publisher": {
+              "@id": "https://coren.fun/#org"
+            }
+          }
+        ]
       }
     </script>
 

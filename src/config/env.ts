@@ -63,6 +63,7 @@ const rawEnvSchema = z.object({
   VITE_FEE_RECIPIENT_SOL: optionalStringSchema.optional(),
   VITE_FEE_RECIPIENT_COSMOS: optionalStringSchema.optional(),
   VITE_ENABLE_L2: booleanStringSchema,
+  VITE_CHECKOUT_ENABLED: booleanStringSchema,
   VITE_TX_CAP_EVM_ETH: positiveNumberSchema(0.05),
   VITE_TX_CAP_SOL: positiveNumberSchema(2),
   VITE_TX_CAP_ATOM: positiveNumberSchema(20),
@@ -94,6 +95,8 @@ export interface CorenEnv {
   feeRecipientSolOverride: string | undefined;
   feeRecipientCosmosOverride: string | undefined;
   enableL2: boolean;
+  /** Real-money checkout. Off unless VITE_CHECKOUT_ENABLED is exactly "true". */
+  checkoutEnabled: boolean;
   txCapEvmEth: number;
   txCapSol: number;
   txCapAtom: number;
@@ -227,6 +230,7 @@ export function parseEnv(
     feeRecipientSolOverride,
     feeRecipientCosmosOverride,
     enableL2,
+    checkoutEnabled: raw['VITE_CHECKOUT_ENABLED'] === 'true',
     txCapEvmEth,
     txCapSol,
     txCapAtom,
@@ -278,6 +282,8 @@ export function parseEnv(
     },
   };
 }
+
+export const DEMO_REASON = 'Coren is a demo. Listings are sample data, so checkout is turned off.';
 
 export const env: CorenEnv = parseEnv(import.meta.env, { isDev: import.meta.env.DEV });
 

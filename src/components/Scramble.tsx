@@ -232,7 +232,8 @@ export const Scramble = forwardRef<ScrambleHandle, ScrambleProps>(function Scram
     );
   }
   return (
-    <span aria-label={fullText} className={className}>
+    <span className={className}>
+      <span className="sr-only">{fullText}</span>
       {content}
     </span>
   );

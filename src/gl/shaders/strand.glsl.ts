@@ -142,23 +142,29 @@ vec3 screenToWorld(float sx, float sy, float z) {
   return vec3((sx - 0.5) * 2.0 * uHalfSize.x, (0.5 - sy) * 2.0 * uHalfSize.y, z);
 }
 
+// A table, not an if-chain: the chain inlined dozens of times took seconds to compile on D3D.
+const vec3 TUBE_POINTS[16] = vec3[16](
+  vec3(-0.15, 0.92, 0.0),
+  vec3(0.05, 0.80, 0.1),
+  vec3(0.22, 0.62, 0.2),
+  vec3(0.35, 0.40, 0.3),
+  vec3(0.45, 0.22, 0.35),
+  vec3(0.58, 0.16, 0.35),
+  vec3(0.70, 0.26, 0.3),
+  vec3(0.74, 0.44, 0.25),
+  vec3(0.66, 0.60, 0.2),
+  vec3(0.52, 0.64, 0.2),
+  vec3(0.42, 0.56, 0.25),
+  vec3(0.40, 0.44, 0.3),
+  vec3(0.48, 0.36, 0.3),
+  vec3(0.62, 0.46, 0.3),
+  vec3(0.80, 0.70, 0.2),
+  vec3(1.15, 0.95, 0.1)
+);
+
 vec3 catmullRomControlPoint(int idx) {
-  if (idx <= 0) return screenToWorld(-0.15, 0.92, 0.0);
-  if (idx == 1) return screenToWorld(0.05, 0.80, 0.1);
-  if (idx == 2) return screenToWorld(0.22, 0.62, 0.2);
-  if (idx == 3) return screenToWorld(0.35, 0.40, 0.3);
-  if (idx == 4) return screenToWorld(0.45, 0.22, 0.35);
-  if (idx == 5) return screenToWorld(0.58, 0.16, 0.35);
-  if (idx == 6) return screenToWorld(0.70, 0.26, 0.3);
-  if (idx == 7) return screenToWorld(0.74, 0.44, 0.25);
-  if (idx == 8) return screenToWorld(0.66, 0.60, 0.2);
-  if (idx == 9) return screenToWorld(0.52, 0.64, 0.2);
-  if (idx == 10) return screenToWorld(0.42, 0.56, 0.25);
-  if (idx == 11) return screenToWorld(0.40, 0.44, 0.3);
-  if (idx == 12) return screenToWorld(0.48, 0.36, 0.3);
-  if (idx == 13) return screenToWorld(0.62, 0.46, 0.3);
-  if (idx == 14) return screenToWorld(0.80, 0.70, 0.2);
-  return screenToWorld(1.15, 0.95, 0.1);
+  vec3 p = TUBE_POINTS[clamp(idx, 0, 15)];
+  return screenToWorld(p.x, p.y, p.z);
 }
 
 vec3 evalCatmullRom(float t) {

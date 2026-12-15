@@ -31,9 +31,11 @@ function LegalDocument({
         <header className="space-y-4 border-b border-line pb-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <Chip tone="warn" dot>
-              Draft — review with counsel
-            </Chip>
+            {eyebrow.startsWith('Legal') ? (
+              <Chip tone="warn" dot>
+                Draft — review with counsel
+              </Chip>
+            ) : null}
           </div>
           <LineReveal as="h1" lines={lines} goldWords={goldWords} className="type-h2-b" />
           <p className="type-body">{summary}</p>
@@ -150,6 +152,60 @@ export function Disclosures() {
           Before broad mainnet usage, review the deployment checklist, verify contract source code
           on Etherscan, confirm atomic fee routing with minimal amounts, and confirm independent
           audit completion for <code className="type-mono text-gold-hi">CorenMarket.sol</code>.
+        </p>
+      </section>
+    </LegalDocument>
+  );
+}
+
+export function About() {
+  return (
+    <LegalDocument
+      title={SITE.pages.about.title}
+      eyebrow="About"
+      lines={['About Coren']}
+      goldWords={['Coren']}
+      summary={SITE.pages.about.description}
+    >
+      <section className="space-y-2">
+        <h2 className="text-base font-medium text-ink">What this is</h2>
+        <p>
+          Coren shows how a marketplace for energy credits, storage capacity and compute budgets
+          could work. You can browse listings, filter them, and see how fees are calculated.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-base font-medium text-ink">What is not real</h2>
+        <p>
+          Every listing, facility, yield, dashboard figure, portfolio entry and news item is sample
+          data. None of it is linked to a real energy asset, so buying and renting are turned off.
+          The smart contract has not had an independent audit.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-base font-medium text-ink">Contact</h2>
+        <p>
+          Open an issue on{' '}
+          <a
+            className="text-gold underline"
+            href="https://github.com/Corenfun/Coren/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>{' '}
+          or message{' '}
+          <a
+            className="text-gold underline"
+            href="https://x.com/Coren_fun"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @Coren_fun on X
+          </a>
+          .
         </p>
       </section>
     </LegalDocument>

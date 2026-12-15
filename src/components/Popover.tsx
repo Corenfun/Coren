@@ -4,9 +4,10 @@ export interface PopoverProps {
   trigger: ReactNode;
   children: ReactNode;
   align?: 'left' | 'right';
+  label?: string;
 }
 
-export function Popover({ trigger, children, align = 'left' }: PopoverProps) {
+export function Popover({ trigger, children, align = 'left', label }: PopoverProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -37,6 +38,7 @@ export function Popover({ trigger, children, align = 'left' }: PopoverProps) {
       <button
         type="button"
         aria-expanded={open}
+        aria-label={label}
         onClick={() => {
           setOpen((prev) => !prev);
         }}

@@ -12,17 +12,17 @@ const SIZE_CONFIG: Record<LogoSize, { px: number; styleSize: string; src: string
   nav: {
     px: 28,
     styleSize: 'clamp(24px, calc(28 * var(--u)), 32px)',
-    src: '/brand/coren-mark-64.png',
+    src: '/brand/coren-mark-64.webp',
   },
   hero: {
     px: 44,
     styleSize: 'calc(44 * var(--u))',
-    src: '/brand/coren-mark-192.png',
+    src: '/brand/coren-mark-192.webp',
   },
   footer: {
     px: 56,
     styleSize: 'calc(56 * var(--u))',
-    src: '/brand/coren-mark-192.png',
+    src: '/brand/coren-mark-192.webp',
   },
 };
 
@@ -37,7 +37,7 @@ export function Logo({ size = 'nav', showWordmark = true, className = '' }: Logo
       >
         <img
           src={cfg.src}
-          srcSet="/brand/coren-mark-64.png 64w, /brand/coren-mark-192.png 192w, /brand/coren-mark-512.png 512w"
+          srcSet="/brand/coren-mark-64.webp 64w, /brand/coren-mark-192.webp 192w"
           sizes={`${String(cfg.px)}px`}
           width={cfg.px}
           height={cfg.px}

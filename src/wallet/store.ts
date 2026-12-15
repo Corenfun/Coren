@@ -8,6 +8,7 @@ import {
   loadWalletAdapter,
   toTradeRequest,
 } from '@/wallet/actions';
+import { DEMO_REASON, env } from '@/config/env';
 import { getFeeBps, getFeeRecipient } from '@/config/fees';
 import {
   calculateTradeBreakdownBigInt,
@@ -557,6 +558,10 @@ export const useWalletStore = create<WalletUiState>((set, get) => ({
   },
 
   openCheckout(intent) {
+    if (!env.checkoutEnabled) {
+      get().pushToast(DEMO_REASON, 'warn');
+      return;
+    }
     const idempotencyKey = intent.idempotencyKey ?? createIdempotencyKey();
     set({
       checkout: {

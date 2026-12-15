@@ -19,8 +19,8 @@ export const SITE = {
   brand: {
     name: 'Coren',
     tagline: 'Buy, sell and rent clean energy assets',
-    settlementNote: 'Mainnet settlement only.',
-    riskDisclaimer: 'Transactions are final and settle on mainnet. Digital assets involve risk.',
+    settlementNote: 'Demo with sample listings.',
+    riskDisclaimer: 'Nothing here is an offer to sell real energy assets.',
     copyright: 'Coren',
   },
   nav: [
@@ -32,7 +32,7 @@ export const SITE = {
   featuresDropdown: [
     {
       title: 'Buy credits',
-      description: 'Verified renewable energy attributes settled directly on mainnet.',
+      description: 'Browse sample renewable energy credits.',
       to: '/market',
     },
     {
@@ -55,7 +55,7 @@ export const SITE = {
     eyebrow: 'ENERGY MARKETPLACE',
     titleLines: ['Buy, Sell and Rent', 'Clean Energy Assets'] as const,
     subtitle:
-      'One workspace for energy credits, storage capacity and agent budgets. Settled on-chain, on mainnet, with every fee shown before you sign.',
+      'One workspace for energy credits, storage capacity and agent budgets. A demo marketplace with every fee shown before you sign.',
     primaryCta: 'ENTER THE MARKET',
     secondaryCta: 'EXPLORE MARKET',
     scrollHint: 'SCROLL',
@@ -81,11 +81,11 @@ export const SITE = {
   pages: {
     market: {
       title: 'Market',
-      description: 'Browse verified clean-energy credits, storage lots, and compute capacity.',
+      description: 'Browse sample clean-energy credits, storage lots, and compute capacity.',
     },
     sell: {
       title: 'Sell',
-      description: 'List verified energy credits or storage capacity for mainnet settlement.',
+      description: 'List energy credits or storage capacity for mainnet settlement.',
     },
     rent: {
       title: 'Rent',
@@ -99,6 +99,11 @@ export const SITE = {
       title: '404',
       description: 'The requested route does not exist.',
       cta: 'Return to Coren',
+    },
+    about: {
+      title: 'About Coren',
+      description:
+        'Coren is a demo interface for a clean-energy marketplace. Its listings are sample data.',
     },
     terms: {
       title: 'Terms of Use',
@@ -135,6 +140,7 @@ export const SITE = {
     { id: 'x', label: 'Coren on X', href: 'https://x.com/Coren_fun' },
   ],
   legal: [
+    { label: 'About', href: '/about' },
     { label: 'Terms', href: '/terms' },
     { label: 'Privacy', href: '/privacy' },
     { label: 'Risk disclosure', href: '/disclosures' },

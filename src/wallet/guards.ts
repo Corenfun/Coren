@@ -1,5 +1,6 @@
 import { CHAINS, type ChainFamily, type ChainKey } from '@/config/chains';
 import {
+  DEMO_REASON,
   env,
   getEvmRpcForChain,
   getMarketplaceContractForChain,
@@ -321,9 +322,9 @@ export function evaluateOriginSafety(
         }
       : {
           protocol: 'https:',
-          hostname: 'coren.market',
-          origin: 'https://coren.market',
-          host: 'coren.market',
+          hostname: 'coren.fun',
+          origin: 'https://coren.fun',
+          host: 'coren.fun',
         };
 
   const protocol = params.protocol ?? winLoc.protocol;
@@ -376,6 +377,9 @@ export function isEvmMainnetChainAllowed(chainId: number, enableL2 = env.enableL
 }
 
 export function assertChainCheckoutEnabled(chainKey: ChainKey, cfg: CorenEnv = env): void {
+  if (!cfg.checkoutEnabled) {
+    throw new ChainUnavailableError(DEMO_REASON);
+  }
   const check = canTransact(chainKey, { envOverride: cfg });
   if (!check.ok) {
     throw new ChainUnavailableError(check.reason);

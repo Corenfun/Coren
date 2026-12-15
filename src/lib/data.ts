@@ -289,10 +289,10 @@ const EXTRA_CATALOG: readonly Asset[] = (() => {
   const sources: readonly EnergySource[] = ['Wind', 'Solar', 'Hydro', 'Battery'];
   const kinds: readonly AssetKind[] = ['Credits', 'Storage', 'Compute'];
   const facilities = [
-    'Dogger Bank Tranche',
+    'North Reach Tranche',
     'Mojave Dispatch Cell',
     'Valais Alpine Weir',
-    'Vattenfall Grid Node',
+    'Lakeside Grid Node',
     'Sonora Mesa Block',
     'Humber Offshore Bay',
     'Alentejo Solar Reserve',
@@ -307,18 +307,18 @@ const EXTRA_CATALOG: readonly Asset[] = (() => {
   const regions = ['EU-North', 'US-CAISO', 'CH-Alpine', 'UK-Grid', 'ES-South', 'NO-East'];
 
   return facilities.map((facility, idx) => {
-    const isDoggerBank = facility === 'Dogger Bank Tranche';
+    const isFirstListing = facility === 'North Reach Tranche';
     const source = sources[idx % sources.length] ?? 'Wind';
     const kind = source === 'Battery' ? 'Storage' : (kinds[idx % kinds.length] ?? 'Credits');
     const chain: ChainKey = 'robinhood';
-    // Dogger Bank Tranche is already live onchain as listingId #1; remaining catalog uses #6..#18
-    const listingNum = isDoggerBank ? 1 : idx + 5;
+    // North Reach Tranche is already live onchain as listingId #1; remaining catalog uses #6..#18
+    const listingNum = isFirstListing ? 1 : idx + 5;
 
     // Exact deterministic ETH pricing under 0.05 ETH cap, matching CreateListings.s.sol
-    const priceNative = isDoggerBank ? 0.0001 : Number((((idx % 9) + 2) * 0.0002).toFixed(4));
-    const hourlyRateNative = isDoggerBank ? 0 : Number((((idx % 3) + 1) * 0.000001).toFixed(6));
+    const priceNative = isFirstListing ? 0.0001 : Number((((idx % 9) + 2) * 0.0002).toFixed(4));
+    const hourlyRateNative = isFirstListing ? 0 : Number((((idx % 3) + 1) * 0.000001).toFixed(6));
     const dailyRateNative = Number((hourlyRateNative * 24).toFixed(6));
-    const rentable = isDoggerBank ? false : idx % 4 !== 3;
+    const rentable = isFirstListing ? false : idx % 4 !== 3;
 
     const priceUsd = Number((priceNative * 1500).toFixed(2));
     const capacityValue = Number((8 + rng() * 44).toFixed(1));
@@ -348,12 +348,12 @@ const EXTRA_CATALOG: readonly Asset[] = (() => {
       sellerAddress: DEMO_SELLER_ADDRESS,
       contractAddress: getDemoContractAddress(),
       createdAtIso: `2026-12-${String(Math.max(1, 11 - Math.floor(idx / 2))).padStart(2, '0')}T10:00:00Z`,
-      description: `Verified ${source.toLowerCase()} ${kind.toLowerCase()} allocation metered at ${facility} with on-chain settlement guarantees.`,
+      description: `Sample ${source.toLowerCase()} ${kind.toLowerCase()} listing for ${facility}. Not a real asset.`,
       priceHistory: history,
       specs: [
         { label: 'Source', value: source },
         { label: 'Region', value: regions[idx % regions.length] ?? 'EU-North' },
-        { label: 'Verification', value: 'Signed meter proof' },
+        { label: 'Status', value: 'Sample data' },
         { label: 'Settlement', value: 'Robinhood Chain' },
       ],
     } satisfies Asset;

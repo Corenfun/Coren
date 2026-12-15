@@ -1,12 +1,23 @@
+/** From KHR_parallel_shader_compile. */
+const COMPLETION_STATUS_KHR = 0x91b1;
+
+/**
+ * Compiling and linking only get queued here. Asking the driver for a status
+ * straight away would block the main thread (seconds on Windows/D3D11), so
+ * callers poll `isReady()` and then call `verify()` once before drawing.
+ */
 export class Program {
   readonly gl: WebGL2RenderingContext;
   readonly handle: WebGLProgram;
+  private readonly shaders: readonly [WebGLShader, WebGLShader];
+  private readonly canPoll: boolean;
   private readonly uniforms = new Map<string, WebGLUniformLocation | null>();
 
   constructor(gl: WebGL2RenderingContext, vertexSource: string, fragmentSource: string) {
     this.gl = gl;
-    const vs = Program.compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-    const fs = Program.compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
+    this.canPoll = gl.getExtension('KHR_parallel_shader_compile') !== null;
+    const vs = Program.queueShader(gl, gl.VERTEX_SHADER, vertexSource);
+    const fs = Program.queueShader(gl, gl.FRAGMENT_SHADER, fragmentSource);
 
     const program = gl.createProgram() as WebGLProgram | null;
     if (program === null) {
@@ -19,19 +30,11 @@ export class Program {
     gl.attachShader(program, fs);
     gl.linkProgram(program);
 
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const info = gl.getProgramInfoLog(program) ?? 'Unknown link error';
-      gl.deleteProgram(program);
-      throw new Error(`WebGL2 program link failed: ${info}`);
-    }
-
+    this.shaders = [vs, fs];
     this.handle = program;
   }
 
-  private static compileShader(
+  private static queueShader(
     gl: WebGL2RenderingContext,
     type: number,
     source: string,
@@ -42,13 +45,26 @@ export class Program {
     }
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const info = gl.getShaderInfoLog(shader) ?? 'Unknown compile error';
-      gl.deleteShader(shader);
-      const label = type === gl.VERTEX_SHADER ? 'vertex' : 'fragment';
-      throw new Error(`WebGL2 ${label} shader compile failed: ${info}`);
-    }
     return shader;
+  }
+
+  /** Never blocks. Without the extension there is nothing to poll, so it reports ready. */
+  isReady(): boolean {
+    if (!this.canPoll) return true;
+    return this.gl.getProgramParameter(this.handle, COMPLETION_STATUS_KHR) !== false;
+  }
+
+  /** Throws with the driver's log if the program is unusable. */
+  verify(): void {
+    const { gl, handle, shaders } = this;
+    if (!gl.getProgramParameter(handle, gl.LINK_STATUS)) {
+      const logs = [
+        gl.getProgramInfoLog(handle),
+        ...shaders.map((shader) => gl.getShaderInfoLog(shader)),
+      ];
+      throw new Error(`WebGL2 program failed: ${logs.filter(Boolean).join(' | ') || 'unknown'}`);
+    }
+    for (const shader of shaders) gl.deleteShader(shader);
   }
 
   use(): void {

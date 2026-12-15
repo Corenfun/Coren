@@ -18,7 +18,7 @@ export function AppShell({ children }: AppShellProps) {
   const { session, openConnectModal } = useWalletStore();
 
   return (
-    <div className="relative z-10 flex min-h-screen flex-col text-ink">
+    <div className="relative z-10 flex min-h-screen flex-col pb-12 text-ink">
       <Nav
         onOpenConnect={openConnectModal}
         connectedLabel={session ? truncateAddress(session.address) : null}

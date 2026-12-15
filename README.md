@@ -16,7 +16,7 @@
 </div>
 
 > [!WARNING]
-> **The catalogue is demo data, but transactions are real.** Listings, facility names, yields, dashboard figures, portfolio history and news are fixtures in [`src/lib/data.ts`](src/lib/data.ts). They are not linked to real energy assets. Checkout runs on mainnet and spends real funds, and `CorenMarket.sol` settles payment only: it does not transfer an asset to the buyer. The contract has not had an independent audit.
+> **This is a demo, and buying is off by default.** Listings, facility names, yields, dashboard figures, portfolio history and news are fixtures in [`src/lib/data.ts`](src/lib/data.ts). They are not linked to real energy assets. Setting `VITE_CHECKOUT_ENABLED=true` makes checkout spend real funds on mainnet, and `CorenMarket.sol` settles payment only: it does not transfer an asset to the buyer. The contract has not had an independent audit.
 
 ## What is in here
 
@@ -46,7 +46,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The app runs without any configuration. Checkout for a chain stays paused until its contract or RPC is set.
+The app runs without any configuration. Checkout stays off unless `VITE_CHECKOUT_ENABLED=true`, and each chain also needs its contract or RPC set.
 
 ## Configuration
 
@@ -54,6 +54,7 @@ Every variable below has an entry in `.env.example`. `VITE_*` values are compile
 
 | Key                              | Required            | Purpose                                                                                                                              |
 | -------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `VITE_CHECKOUT_ENABLED`          | Optional            | `"true"` turns on buying with real funds; defaults to off (demo mode)                                                                |
 | `VITE_EVM_RPC_1`                 | Yes (prod)          | Ethereum Mainnet JSON-RPC (dedicated Alchemy/Infura recommended before traffic; falls back to `https://ethereum-rpc.publicnode.com`) |
 | `VITE_EVM_RPC_8453`              | Optional            | Base Mainnet RPC (active only when `VITE_ENABLE_L2=true`)                                                                            |
 | `VITE_EVM_RPC_137`               | Optional            | Polygon Mainnet RPC (active only when `VITE_ENABLE_L2=true`)                                                                         |
@@ -62,7 +63,7 @@ Every variable below has an entry in `.env.example`. `VITE_*` values are compile
 | `VITE_MARKETPLACE_CONTRACT_1`    | Yes (EVM)           | Deployed `CorenMarket.sol` mainnet address (pauses EVM Buy/Rent checkout if omitted; wallet connection stays open)                   |
 | `VITE_MARKETPLACE_CONTRACT_4663` | For Robinhood Chain | Deployed `CorenMarket.sol` address on Robinhood Chain (needs `VITE_ENABLE_L2=true`)                                                  |
 | `VITE_EVM_RPC_4663`              | Optional            | Robinhood Chain RPC (falls back to `https://rpc.mainnet.chain.robinhood.com`)                                                        |
-| `VITE_PUBLIC_ORIGIN`             | Yes (prod)          | Expected HTTPS origin (e.g. `https://coren.market`) verified in Select Wallet modal                                                  |
+| `VITE_PUBLIC_ORIGIN`             | Yes (prod)          | Expected HTTPS origin (e.g. `https://coren.fun`) verified in Select Wallet modal                                                     |
 | `VITE_ENABLE_L2`                 | Optional            | `"true"` to enable Base, Polygon and Robinhood Chain routes; defaults to `"false"`                                                   |
 | `VITE_TX_CAP_EVM_ETH`            | Guard               | Per-tx EVM spend cap (default `0.05` ETH)                                                                                            |
 | `VITE_TX_CAP_SOL`                | Guard               | Per-tx Solana spend cap (default `2` SOL)                                                                                            |
@@ -126,7 +127,7 @@ Update RPC defaults, native currency decimals, or explorer URL formatters (`ethe
 
 ## Deployment & Security Headers
 
-Both `vercel.json` and `netlify.toml` include SPA fallback rewrites (`/* -> /index.html`), immutable `/fonts/*` cache rules, and strict security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Strict-Transport-Security`, `Referrer-Policy`, and `Permissions-Policy`). `connect-src` lists only the default public RPC hosts: whenever you set a `VITE_*_RPC` to another host, add that host to `connect-src` in both `vercel.json` and `netlify.toml` or the browser will block it. Before shipping to production, replace `https://coren.market/` in `index.html`, and complete `docs/MAINNET_CHECKLIST.md`.
+Both `vercel.json` and `netlify.toml` include SPA fallback rewrites (`/* -> /index.html`), immutable `/fonts/*` cache rules, and strict security headers (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Strict-Transport-Security`, `Referrer-Policy`, and `Permissions-Policy`). `connect-src` lists only the default public RPC hosts: whenever you set a `VITE_*_RPC` to another host, add that host to `connect-src` in both `vercel.json` and `netlify.toml` or the browser will block it. Before shipping to production, replace `https://coren.fun/` in `index.html`, and complete `docs/MAINNET_CHECKLIST.md`.
 
 ## Security
 
