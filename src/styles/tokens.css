@@ -1,0 +1,75 @@
+:root {
+  /* Viewport unit: 1u = 1px on 1440x900 desktop */
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+
+  /* Stage & surface hierarchy (never pure #000 or #fff) */
+  --stage: #0e0904;
+  --stage-deep: #080502;
+  --surface: #151210;
+  --surface-2: #1b1713;
+  --surface-3: #221c16;
+  --charcoal: #1a1816;
+
+  /* Hairlines */
+  --line: rgba(231, 189, 100, 0.14);
+  --line-strong: rgba(231, 189, 100, 0.28);
+
+  /* Metallics */
+  --gold-hi: #f7e6c4;
+  --gold: #e7bd64;
+  --bronze: #a56e36;
+  --bronze-deep: #6e4723;
+
+  /* Ink */
+  --text: #f5f4f7;
+  --muted: rgba(245, 244, 247, 0.62);
+  /* Adjusted from 0.38 -> 0.52 so normal text clears WCAG AA (>= 5.08:1) on every surface */
+  --faint: rgba(245, 244, 247, 0.52);
+  --ink-on-gold: #1a1204;
+
+  /* Desaturated status tokens (tiny chips / indicator dots only) */
+  --ok: #7fd1a0;
+  --warn: #e7a64a;
+  --danger: #e0685a;
+
+  /* Gradients */
+  --gold-grad: linear-gradient(135deg, #f7e6c4 0%, #e7bd64 45%, #a56e36 100%);
+  --gold-grad-soft: linear-gradient(135deg, #f4d898, #c8913f);
+  --disc-grad: radial-gradient(circle at 35% 30%, #f7e6c4, #e7bd64 60%, #a56e36);
+
+  /* Typography (explicit stacks on :root so Portals inherit cleanly) */
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+  font-family: var(--font-sans);
+  color: var(--text);
+
+  /* Radii */
+  --radius-sm: calc(4 * var(--u));
+  --radius-md: calc(8 * var(--u));
+  --radius-lg: calc(14 * var(--u));
+  --radius-pill: 9999px;
+
+  /* Motion (no bounce or overshoot) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-micro: 140ms;
+  --t-std: 320ms;
+  --t-large: 700ms;
+
+  /* Film grain data URL populated once at startup */
+  --grain-url: none;
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  :root {
+    --u: calc(100vw / 430);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-micro: 0.01ms;
+    --t-std: 0.01ms;
+    --t-large: 0.01ms;
+  }
+}

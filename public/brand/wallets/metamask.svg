@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <path d="M27.2 3.2L17.9 10.1L19.6 6.1L27.2 3.2Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M4.8 3.2L14 10.2L12.4 6.1L4.8 3.2Z" fill="#E4761B" stroke="#E4761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M23.9 21.4L21.4 25.2L26.7 26.7L28.2 21.5L23.9 21.4Z" fill="#E4761B" stroke="#E4761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M3.8 21.5L5.3 26.7L10.6 25.2L8.1 21.4L3.8 21.5Z" fill="#E4761B" stroke="#E4761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M10.3 14.3L8.8 16.6L14.1 16.8L13.9 11.1L10.3 14.3Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M21.7 14.3L18 11L17.9 16.8L23.2 16.6L21.7 14.3Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M10.6 25.2L13.8 23.6L11 21.5L10.6 25.2Z" fill="#E4761B" stroke="#E4761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M18.2 23.6L21.4 25.2L21 21.5L18.2 23.6Z" fill="#E4761B" stroke="#E4761B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M21.4 25.2L18.2 23.6L18.5 25.7L18.4 26.6L21.4 25.2Z" fill="#D7C1B3" stroke="#D7C1B3" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M10.6 25.2L13.6 26.6L13.5 25.7L13.8 23.6L10.6 25.2Z" fill="#D7C1B3" stroke="#D7C1B3" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M13.7 19.6L11 18.8L12.9 17.9L13.7 19.6Z" fill="#233447" stroke="#233447" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M18.3 19.6L19.1 17.9L21 18.8L18.3 19.6Z" fill="#233447" stroke="#233447" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M10.6 25.2L11.1 21.4L8.1 21.5L10.6 25.2Z" fill="#CD6116" stroke="#CD6116" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M20.9 21.4L21.4 25.2L23.9 21.5L20.9 21.4Z" fill="#CD6116" stroke="#CD6116" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M23.2 16.6L17.9 16.8L18.3 19.6L19.1 17.9L21 18.8L23.2 16.6Z" fill="#CD6116" stroke="#CD6116" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M11 18.8L12.9 17.9L13.7 19.6L14.1 16.8L8.8 16.6L11 18.8Z" fill="#CD6116" stroke="#CD6116" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M8.8 16.6L11 20.9L10.9 18.8L8.8 16.6Z" fill="#E4751F" stroke="#E4751F" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M21 18.8L20.9 20.9L23.2 16.6L21 18.8Z" fill="#E4751F" stroke="#E4751F" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M14.1 16.8L13.7 19.6L14.3 22.7L14.4 18.6L14.1 16.8Z" fill="#F6851B" stroke="#F6851F" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M17.9 16.8L17.6 18.6L17.7 22.7L18.3 19.6L17.9 16.8Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M18.3 19.6L17.7 22.7L18.2 23.6L21 21.5L21 18.8L18.3 19.6Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M11 18.8L11 21.5L13.8 23.6L14.3 22.7L13.7 19.6L11 18.8Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M18.4 26.6L18.5 25.7L18.2 25.5H13.8L13.5 25.7L13.6 26.6L10.6 25.2L11.7 26L13.7 27.4H18.3L20.3 26L21.4 25.2L18.4 26.6Z" fill="#C0AD9E" stroke="#C0AD9E" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M18.2 23.6L17.7 22.7H14.3L13.8 23.6L13.5 25.7L13.8 25.5H18.2L18.5 25.7L18.2 23.6Z" fill="#161616" stroke="#161616" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M27.6 10.6L28.4 6.7L27.2 3.2L18.2 9.9L21.7 12.8L26.6 14.3L27.7 13L27.2 12.7L28 12L27.4 11.5L28.2 10.9L27.6 10.6Z" fill="#763D16" stroke="#763D16" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M3.6 6.7L4.4 10.6L3.8 10.9L4.6 11.5L4 12L4.8 12.7L4.3 13L5.4 14.3L10.3 12.8L13.8 9.9L4.8 3.2L3.6 6.7Z" fill="#763D16" stroke="#763D16" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M26.6 14.3L21.7 12.8L23.2 16.6L20.9 20.9L23.9 21.4H28.3L26.6 14.3Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M10.3 12.8L5.4 14.3L3.7 21.4H8.1L11.1 20.9L8.8 16.6L10.3 12.8Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+  <path d="M17.9 16.8L18.2 9.9L19.6 6.1H12.4L13.8 9.9L14.1 16.8L14.3 18.6L14.3 22.7H17.7L17.7 18.6L17.9 16.8Z" fill="#F6851B" stroke="#F6851B" stroke-width="0.3" stroke-linejoin="round" />
+</svg>

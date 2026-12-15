@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0904" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Coren — Clean-energy asset marketplace and workspace. Buy, sell, and rent energy credits, storage capacity, and yield-funded compute budgets on mainnet."
+    />
+    <link rel="canonical" href="https://coren.market/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Coren" />
+    <meta property="og:title" content="Coren — Clean Energy Asset Marketplace" />
+    <meta property="og:description" content="Buy, sell and rent clean energy assets" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://coren.market/" />
+    <meta property="og:image" content="https://coren.market/brand/og.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Coren — Clean Energy Asset Marketplace" />
+    <meta name="twitter:description" content="Buy, sell and rent clean energy assets" />
+    <meta name="twitter:image" content="https://coren.market/brand/og.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/coren-mark-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/coren-mark-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand/coren-mark-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+
+    <!-- Preload self-hosted Geist weights to avoid layout shift -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+      href="/fonts/Geist-Regular.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+      href="/fonts/Geist-Medium.woff2"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Coren",
+        "description": "Clean-energy asset marketplace and workspace for energy credits, storage capacity, and compute budgets settled on mainnet.",
+        "url": "https://coren.market/",
+        "logo": "https://coren.market/brand/coren-mark-512.png"
+      }
+    </script>
+
+    <title>Coren — Clean Energy Asset Marketplace</title>
+  </head>
+  <body class="coren-stage-bg">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

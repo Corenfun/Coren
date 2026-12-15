@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="keplr-bg" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3FB5FF" />
+      <stop offset="52%" stop-color="#1E6EEB" />
+      <stop offset="100%" stop-color="#143B94" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#keplr-bg)" />
+  <path
+    d="M11.2 8.2V23.8H14.5V17.4L20.3 23.8H24.4L17.4 16L24.1 8.2H20L14.5 14.6V8.2H11.2Z"
+    fill="#F5F4F7"
+  />
+</svg>
