@@ -185,7 +185,7 @@ export function About() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-base font-medium text-ink">Contact</h2>
+        <h2 id="contact" className="text-base font-medium text-ink">Contact</h2>
         <p>
           Open an issue on{' '}
           <a

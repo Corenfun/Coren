@@ -166,7 +166,7 @@ function renderBody(page) {
     )
     .join('');
   const links = PAGES.map((p) => `<li><a href="${p.path}">${esc(navLabel(p))}</a></li>`).join('');
-  return `<div class="coren-static"><main><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p>${sections}</main><nav aria-label="Site"><ul>${links}<li><a href="https://github.com/Corenfun/Coren/issues">Contact</a></li></ul></nav></div>`;
+  return `<div class="coren-static"><main><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p>${sections}</main><nav aria-label="Site"><ul>${links}<li><a href="/about#contact">Contact</a></li></ul></nav></div>`;
 }
 
 function renderPage(page) {
